@@ -1,0 +1,397 @@
+/* src/index.css */
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;700;800;900&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  direction: rtl;
+  font-family: 'IBM Plex Sans Arabic', sans-serif;
+}
+
+/* === Light / Dark Mode Variables === */
+:root {
+  --bg-primary: 30 22 17; /* #1E1611 */
+  --bg-secondary: 45 31 22; /* #2D1F16 */
+  --text-primary: 255 255 255;
+  --text-secondary: 198 191 185; /* #C6BFB9 */
+  --card-bg: 255 255 255 / 0.05;
+  --border-color: 255 255 255 / 0.1;
+}
+
+.light-mode {
+  --bg-primary: 250 248 245; /* بيج فاتح جداً (كريمي) */
+  --bg-secondary: 245 242 238; /* أفتح بدرجة واحدة */
+  --text-primary: 30 22 17; /* نفس اللون - بني غامق */
+  --text-secondary: 100 90 80; /* أفتح قليلاً من السابق */
+  --card-bg: 255 255 255 / 0.85; /* شفافية أقل قليلاً */
+  --border-color: 0 0 0 / 0.06; /* حدود أخف */
+}
+
+.bg-radial-glow {
+  background: radial-gradient(circle, rgba(212,175,55,0.15) 0%, rgba(0,0,0,0) 70%);
+}
+
+/* Light mode glow adjustment */
+.light-mode .bg-radial-glow {
+  background: radial-gradient(circle, rgba(184,148,30,0.15) 0%, rgba(0,0,0,0) 70%);
+}
+
+@layer components {
+  /* التدرج الذهبي في الدارك - فاتح وجميل زي ما تحب */
+  .text-gradient {
+    @apply bg-gradient-to-r from-[#F3E7C4] to-gold bg-clip-text text-transparent;
+  }
+  
+  /* التدرج الذهبي في اللايت - داكن عشان يبان على البيج */
+  .light-mode .text-gradient {
+    @apply bg-gradient-to-r from-[#B8941E] to-[#8B6914] bg-clip-text text-transparent;
+  }
+  
+  .glass-card {
+    @apply backdrop-blur-md border rounded-2xl shadow-lg transition-all duration-300;
+    background-color: rgb(var(--card-bg));
+    border-color: rgb(var(--border-color));
+  }
+  
+  .btn-gold {
+    @apply bg-gradient-to-r from-gold to-[#AA841F] font-bold py-3 px-8 rounded-xl 
+           flex items-center gap-2 hover:scale-105 transition-transform shadow-lg shadow-gold/20;
+    color: #1E1611;
+  }
+  
+  /* زر التبرع في اللايت */
+  .light-mode .btn-gold {
+    @apply bg-gradient-to-r from-[#B8941E] to-[#8B6914];
+    color: #FFFFFF;
+  }
+  
+  .btn-outline {
+    @apply border-2 border-gold font-bold py-3 px-8 rounded-xl 
+           hover:bg-gold transition-all;
+    color: #D4AF37;
+  }
+  
+  .btn-outline:hover {
+    color: #1E1611;
+  }
+  
+  /* الزر الشفاف في اللايت */
+  .light-mode .btn-outline {
+    color: #B8941E;
+    border-color: #B8941E;
+  }
+  
+  .light-mode .btn-outline:hover {
+    background-color: #B8941E;
+    color: #1E1611;
+  }
+  
+  /* Section Title - الموحد */
+  .section-title {
+    @apply text-3xl md:text-5xl font-black mb-4;
+    color: rgb(var(--text-primary));
+  }
+  
+  /* عنوان القسم في الدارك - فاتح وجميل */
+  .section-title span {
+    @apply bg-gradient-to-r from-gold via-[#F3E7C4] to-gold bg-clip-text text-transparent;
+  }
+  
+  /* عنوان القسم في اللايت - داكن */
+  .light-mode .section-title span {
+    @apply bg-gradient-to-r from-[#B8941E] to-[#8B6914] bg-clip-text text-transparent;
+  }
+  
+  .section-subtitle {
+    @apply text-sm md:text-base max-w-2xl mx-auto;
+    color: rgb(var(--text-secondary));
+  }
+  
+  .section-badge {
+    @apply text-xs font-black uppercase tracking-widest px-3 py-1 rounded-full mb-3 inline-block;
+    background-color: rgba(212, 175, 55, 0.1);
+    color: #D4AF37;
+  }
+  
+  /* الشارة في اللايت */
+  .light-mode .section-badge {
+    background-color: rgba(184, 148, 30, 0.12);
+    color: #B8941E;
+  }
+}
+
+/* تحسين النصوص في الوضع الفاتح */
+.light-mode .section-subtitle {
+  color: rgb(80 70 60);
+  opacity: 0.95;
+}
+
+.light-mode .glass-card {
+  background-color: rgba(255, 255, 255, 0.8);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.06);
+}
+
+.light-mode .glass-card:hover {
+  background-color: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+}
+
+/* تحسين المدخلات */
+input,
+textarea,
+select {
+  transition: all 0.3s ease;
+}
+
+.light-mode input,
+.light-mode textarea,
+.light-mode select {
+  background-color: rgba(255, 255, 255, 0.9);
+  color: #1E1611;
+  border-color: rgba(0, 0, 0, 0.15);
+}
+
+.light-mode input:focus,
+.light-mode textarea:focus,
+.light-mode select:focus {
+  border-color: #B8941E;
+  box-shadow: 0 0 0 3px rgba(184, 148, 30, 0.1);
+}
+
+/* تحسين الفوتر */
+footer {
+  transition: all 0.3s ease;
+}
+
+.light-mode footer {
+  background-color: rgba(255, 255, 255, 0.85);
+}
+
+/* تخصيص شريط التمرير */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.1);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #D4AF37;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #AA841F;
+}
+
+/* شريط التمرير في اللايت */
+.light-mode ::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.08);
+}
+
+.light-mode ::-webkit-scrollbar-thumb {
+  background: #B8941E;
+}
+
+.light-mode ::-webkit-scrollbar-thumb:hover {
+  background: #8B6914;
+}
+
+/* أنيميشنات */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+}
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes glow {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 0.6; }
+}
+.animate-glow {
+  animation: glow 4s ease-in-out infinite;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-fadeInUp {
+  animation: fadeInUp 0.6s ease-out forwards;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+.animate-pulse-slow {
+  animation: pulse 3s ease-in-out infinite;
+}
+
+/* تحسينات إضافية */
+a {
+  transition: all 0.3s ease;
+}
+
+button {
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+button:active {
+  transform: scale(0.98);
+}
+
+::selection {
+  background-color: rgba(212, 175, 55, 0.3);
+  color: inherit;
+}
+
+.light-mode ::selection {
+  background-color: rgba(184, 148, 30, 0.25);
+  color: #1E1611;
+}
+
+/* النصوص الذهبية في اللايت */
+.light-mode [class*="text-gold"] {
+  color: #B8941E;
+}
+
+.light-mode .bg-gold\/10 {
+  background-color: rgba(184, 148, 30, 0.12);
+}
+
+.light-mode .border-gold {
+  border-color: #B8941E;
+}
+
+.light-mode .hover\:text-gold:hover {
+  color: #B8941E;
+}
+
+/* الأيقونات في اللايت */
+.light-mode svg.text-gold {
+  color: #B8941E;
+}
+
+/* تحسين الشاشات الصغيرة */
+@media (max-width: 768px) {
+  .section-title {
+    font-size: 1.75rem;
+  }
+  
+  .section-subtitle {
+    font-size: 0.75rem;
+  }
+  
+  .btn-gold,
+  .btn-outline {
+    @apply py-2 px-6 text-sm;
+  }
+}
+
+/* دعم المتصفحات القديمة */
+@supports not (backdrop-filter: blur(10px)) {
+  .glass-card {
+    background-color: rgba(0, 0, 0, 0.85);
+  }
+  
+  .light-mode .glass-card {
+    background-color: rgba(255, 255, 255, 0.95);
+  }
+}
+
+/* تقليل الحركة للمستخدمين */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+/* أضف هذه الأنيميشنات في نهاية ملف index.css */
+
+/* أنيميشن الدورية الثانية */
+.animation-delay-2000 {
+  animation-delay: 2s;
+}
+
+.animation-delay-4000 {
+  animation-delay: 4s;
+}
+
+/* تأثير المنظور للبطاقات 3D */
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+/* تأثير وميض ذهبي */
+@keyframes shimmer-gold {
+  0% {
+    box-shadow: 0 0 0 0 rgba(212, 175, 55, 0);
+  }
+  50% {
+    box-shadow: 0 0 20px 5px rgba(212, 175, 55, 0.3);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(212, 175, 55, 0);
+  }
+}
+
+.animate-shimmer-gold {
+  animation: shimmer-gold 3s ease-in-out infinite;
+}
+
+/* تأثير الخط المتدرج المتحرك */
+@keyframes gradient-shift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.gradient-animate {
+  background-size: 200% 200%;
+  animation: gradient-shift 3s ease infinite;
+}
+
+
+/* أضف هذا الكود في نهاية ملف index.css */
+
+/* أنيميشن ظهور الـ Toast */
+@keyframes slideUp {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 100%);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+.animate-slideUp {
+  animation: slideUp 0.3s ease-out forwards;
+}
+
+
